@@ -1795,6 +1795,21 @@ h3 {
     .home-hero__grid {
         grid-template-columns: 1fr;
     }
+
+    .home-hero__text {
+        text-align: center;
+    }
+
+    .home-hero__lead {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-hero__photo {
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto;
+    }
 }
 
 @media (max-width: 480px) {
