@@ -25,8 +25,8 @@
                 </ul>
 
                 <div class="nav__actions">
-                    <a href="agendar.html" class="btn btn--primary">Agendar Horário</a>
-                    <button class="nav__toggle" aria-label="Abrir menu">
+                    <a href="agendar.html" class="btn btn--primary">Agendar<span class="nav__btn-extra"> Horário</span></a>
+                    <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false">
                         <span></span>
                         <span></span>
                         <span></span>
@@ -36,120 +36,75 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero__content">
-                <div class="hero__text">
-                    <span class="hero__badge">Tradição e Estilo</span>
-                    <h1 class="hero__title">A arte da barbearia clássica em mãos modernas</h1>
-                    <p class="hero__description">Cortes precisos, barbas impecáveis e um ambiente pensado para o seu conforto. Agende seu horário e descubra a experiência Casablanca.</p>
-                    
-                    <div class="hero__cta">
-                        <a href="agendar.html" class="btn btn--primary btn--large">Agendar Agora</a>
-                        <a href="produtos.html" class="btn btn--secondary btn--large">Nossa Loja</a>
-                    </div>
+    <!-- Abertura -->
+    <section class="home-hero" id="home">
+        <div class="container home-hero__grid">
+            <div class="home-hero__text">
+                <p class="home-hero__place">Barbearia · Morro Branco, RN</p>
+                <h1 class="home-hero__title">Corte &amp; barba<br>do jeito certo.</h1>
+                <p class="home-hero__lead">Escolha o serviço e o horário. A confirmação chega no seu WhatsApp.</p>
 
-                    <div class="hero__trust">
-                    </div>
-                </div>
-
-                <div class="hero__image">
-                    <div class="hero__image-wrapper">
-                        <img src="IMG/background-home.png" alt="Barbeiro Profissional" class="hero__img">
-                    </div>
-                </div>
+                <a href="agendar.html" class="btn btn--primary btn--large home-hero__btn">Agendar horário</a>
             </div>
+
+            <figure class="home-hero__photo">
+                <img src="IMG/background-home.png" alt="Barbeiro aparando o cabelo de um cliente">
+            </figure>
+        </div>
+
+        <div class="container">
+            <ul class="home-info">
+                <li>
+                    <span class="home-info__label">Endereço</span>
+                    Av. Xavier da Silveira, 56
+                </li>
+                <li>
+                    <span class="home-info__label">Seg a sex</span>
+                    9h às 18h
+                </li>
+                <li>
+                    <span class="home-info__label">Sábado</span>
+                    9h às 16h
+                </li>
+                <li>
+                    <span class="home-info__label">WhatsApp</span>
+                    <a href="https://wa.me/5584987912547" target="_blank" rel="noopener">(84) 98791-2547</a>
+                </li>
+            </ul>
         </div>
     </section>
 
-    <!-- Stats Section -->
-    <section class="stats" id="sobre">
-        <div class="container">
-            <div class="stats__header">
-                <span class="section__label">Nossos Números</span>
-                <h2 class="section__title">Resultados que falam por si</h2>
-                <p class="section__description">Excelência comprovada em cada atendimento, com técnicas refinadas e dedicação total ao seu estilo.</p>
+    <!-- Serviços -->
+    <section class="home-services" id="servicos">
+        <div class="container home-services__grid">
+            <div class="home-services__intro">
+                <h2 class="home-heading">Serviços</h2>
+                <p>Tudo com hora marcada, sem fila. Os valores você confere no balcão ou pelo WhatsApp.</p>
+                <a href="agendar.html" class="home-link">Escolher horário</a>
             </div>
 
-            <div class="stats__grid">
-                <div class="stat">
-                    <div class="stat__number">500+</div>
-                    <div class="stat__label">Clientes Satisfeitos</div>
-                </div>
-                <div class="stat">
-                    <div class="stat__number">1000+</div>
-                    <div class="stat__label">Cortes Realizados</div>
-                </div>
-                <div class="stat">
-                    <div class="stat__number">500+</div>
-                    <div class="stat__label">Avaliações 5 Estrelas</div>
-                </div>
-            </div>
+            <ul class="home-services__list">
+                <li>Corte</li>
+                <li>Degradê</li>
+                <li>Barba</li>
+                <li>Design de barba</li>
+                <li>Sobrancelha</li>
+                <li>Corte + barba</li>
+                <li>Corte + barba + sobrancelha</li>
+            </ul>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="services" id="servicos">
-        <div class="container">
-            <div class="services__header">
-                <span class="section__label">Por que nos escolher</span>
-                <h2 class="section__title">Diferenciais Casablanca</h2>
-            </div>
+    <!-- Barbeiro -->
+    <section class="home-barber" id="sobre">
+        <div class="container home-barber__grid">
+            <img src="IMG/CEO.jpg" alt="Adeilton Silva, barbeiro da Casablanca" class="home-barber__photo">
 
-            <div class="services__grid">
-                <div class="service-card">
-                    <div class="service-card__icon">
-                        <img src="IMG/medal.png" alt="Medalha">
-                    </div>
-                    <h3 class="service-card__title">Equipe Premium</h3>
-                    <p class="service-card__description">Barbeiros certificados com anos de experiência, constantemente atualizados nas últimas tendências e técnicas do mercado.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-card__icon">
-                        <img src="IMG/technical-support.png" alt="Suporte">
-                    </div>
-                    <h3 class="service-card__title">Atendimento Digital</h3>
-                    <p class="service-card__description">Agendamento rápido pelo WhatsApp, confirmações automáticas e lembretes para você não perder seu horário.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-card__icon">
-                        <img src="IMG/barber.png" alt="Barbeiro">
-                    </div>
-                    <h3 class="service-card__title">Preço Justo</h3>
-                    <p class="service-card__description">Qualidade premium sem pesar no bolso. Planos e pacotes transparentes para você escolher o que melhor se encaixa.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Barbers Section -->
-    <section class="barbers" id="barbeiros">
-        <div class="container">
-            <div class="barbers__header">
-                <span class="section__label">Nosso Time</span>
-                <h2 class="section__title">Conheça nossos barbeiros</h2>
-                <p class="section__description">Profissionais apaixonados pelo que fazem, prontos para transformar seu visual.</p>
-            </div>
-
-            <div class="barbers__grid">
-                <div class="barber-card">
-                    <div class="barber-card__image">
-                        <img src="IMG/CEO.jpg" alt="Adeilton Silva">
-                        <span class="barber-card__badge">Master Barber</span>
-                    </div>
-                    <div class="barber-card__content">
-                        <h3 class="barber-card__name">Adeilton Silva</h3>
-                        <p class="barber-card__role">Especialista em Cortes Clássicos e Modernos</p>
-                        <p class="barber-card__description">Mais de 10 anos de experiência, expert em transições perfeitas e acabamentos premium.</p>
-                        <div class="barber-card__stats">
-                            <span class="barber-card__stat">+200 Clientes</span>
-                        </div>
-                        <a href="https://api.whatsapp.com/send/?phone=5584987912547&text=Ol%C3%A1%2C+quero+agendar+um+hor%C3%A1rio.&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="btn btn--primary btn--small">Agendar com Adeilton</a>
-                    </div>
-                </div>
+            <div class="home-barber__text">
+                <p class="home-barber__kicker">Quem vai te atender</p>
+                <h2 class="home-heading">Adeilton Silva</h2>
+                <p>Mais de 10 anos de barbearia, entre cortes clássicos e modernos. O cuidado com a transição do degradê e o acabamento é o que faz o cliente voltar.</p>
+                <a href="https://api.whatsapp.com/send/?phone=5584987912547&text=Ol%C3%A1%2C+quero+agendar+um+hor%C3%A1rio.&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="btn btn--primary">Falar com o Adeilton</a>
             </div>
         </div>
     </section>

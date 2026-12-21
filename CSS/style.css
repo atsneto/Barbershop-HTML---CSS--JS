@@ -114,24 +114,22 @@ h3 {
     align-items: center;
     justify-content: center;
     padding: 14px 32px;
-    border-radius: 8px;
+    border-radius: 4px;
     font-weight: 600;
     font-size: 15px;
     border: none;
     cursor: pointer;
-    transition: all var(--transition-base);
+    transition: background-color var(--transition-base), color var(--transition-base);
     white-space: nowrap;
 }
 
 .btn--primary {
-    background: var(--gradient-primary);
+    background: var(--primary);
     color: var(--white);
-    box-shadow: 0 4px 14px rgba(175, 125, 74, 0.3);
 }
 
 .btn--primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(175, 125, 74, 0.4);
+    background: var(--primary-dark);
 }
 
 .btn--whatsapp-submit {
@@ -288,6 +286,10 @@ h3 {
     gap: 16px;
 }
 
+.nav__btn-extra {
+    margin-left: 0.3em;
+}
+
 .nav__toggle {
     display: none;
     flex-direction: column;
@@ -388,125 +390,6 @@ h3 {
 
 .hero__image-wrapper:hover .hero__img {
     transform: scale(1.05);
-}
-
-/* ========================================
-   Stats Section
-   ======================================== */
-.stats {
-    padding: var(--section-padding) 0;
-    background: var(--gradient-primary);
-    color: var(--white);
-}
-
-.stats__header {
-    text-align: center;
-    margin-bottom: 60px;
-}
-
-.stats__header .section__label {
-    background: rgba(255, 255, 255, 0.2);
-    color: var(--white);
-}
-
-.stats__header .section__title,
-.stats__header .section__description {
-    color: var(--white);
-}
-
-.stats__header .section__description {
-    margin: 0 auto;
-}
-
-.stats__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 40px;
-}
-
-.stat {
-    text-align: center;
-    padding: 32px 20px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
-    transition: transform var(--transition-base);
-}
-
-.stat:hover {
-    transform: translateY(-8px);
-}
-
-.stat__number {
-    font-size: 3.5rem;
-    font-weight: 800;
-    margin-bottom: 8px;
-    background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.8) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.stat__label {
-    font-size: 16px;
-    font-weight: 500;
-    opacity: 0.95;
-}
-
-/* ========================================
-   Services Section
-   ======================================== */
-.services {
-    padding: var(--section-padding) 0;
-    background: var(--white);
-}
-
-.services__header {
-    text-align: center;
-    margin-bottom: 60px;
-}
-
-.services__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 32px;
-}
-
-.service-card {
-    padding: 40px 32px;
-    background: var(--background-alt);
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    transition: all var(--transition-base);
-}
-
-.service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--primary);
-}
-
-.service-card__icon {
-    width: 64px;
-    height: 64px;
-    margin-bottom: 24px;
-}
-
-.service-card__icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.service-card__title {
-    font-size: 1.5rem;
-    margin-bottom: 16px;
-}
-
-.service-card__description {
-    color: var(--text-secondary);
-    line-height: 1.7;
 }
 
 /* ========================================
@@ -720,7 +603,6 @@ h3 {
         gap: 40px;
     }
     
-    .services__grid,
     .barbers__grid {
         gap: 24px;
     }
@@ -743,21 +625,23 @@ h3 {
         justify-content: center;
         gap: 32px;
         transform: translateX(100%);
-        transition: transform var(--transition-base);
+        visibility: hidden;
+        transition: transform var(--transition-base), visibility var(--transition-base);
         z-index: 999;
-        display: none;
     }
-    
+
     .nav__menu.active {
         transform: translateX(0);
+        visibility: visible;
     }
-    
+
     .nav__link {
         font-size: 1.25rem;
     }
-    
+
     .nav__toggle {
-        display: none;
+        display: flex;
+        position: relative;
         z-index: 1001;
     }
 
@@ -766,15 +650,15 @@ h3 {
     }
 
     .nav__toggle.active span:nth-child(1) {
-        transform: rotate(45deg) translate(7px, 7px);
+        transform: translateY(7px) rotate(45deg);
     }
-    
+
     .nav__toggle.active span:nth-child(2) {
         opacity: 0;
     }
-    
+
     .nav__toggle.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(7px, -7px);
+        transform: translateY(-7px) rotate(-45deg);
     }
     
     .hero {
@@ -807,15 +691,6 @@ h3 {
         justify-content: center;
     }
     
-    .stats__grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-    
-    .services__grid {
-        grid-template-columns: 1fr;
-    }
-    
     .barbers__grid {
         grid-template-columns: 1fr;
     }
@@ -834,6 +709,23 @@ h3 {
 @media (max-width: 480px) {
     .nav__actions {
         gap: 8px;
+    }
+
+    .nav__logo {
+        gap: 8px;
+    }
+
+    .nav__logo-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav__logo-text {
+        font-size: 26px;
+    }
+
+    .nav__btn-extra {
+        display: none;
     }
 
     .nav__actions .btn {
@@ -856,14 +748,6 @@ h3 {
     .hero__cta {
         flex-direction: column;
         width: 100%;
-    }
-    
-    .stat__number {
-        font-size: 2.5rem;
-    }
-    
-    .service-card {
-        padding: 32px 24px;
     }
     
     .barber-card__image {
@@ -1679,4 +1563,267 @@ h3 {
 
 @media (max-width: 768px) {
     .carousel-viewport { height: 160px; }
+}
+
+/* ========================================
+   Home
+   ======================================== */
+.home-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.home-link {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 2px;
+    transition: color var(--transition-base);
+}
+
+.home-link:hover {
+    color: var(--primary);
+}
+
+/* Abertura */
+.home-hero {
+    padding: 72px 0 0;
+}
+
+.home-hero__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.home-hero__place {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+}
+
+.home-hero__title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: 0.92;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+}
+
+.home-hero__lead {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 420px;
+    margin-bottom: 36px;
+}
+
+/* A imagem já vem recortada e com sobra bege em volta:
+   o figure mostra só a área da foto (640x567 dentro de 762x655). */
+.home-hero__photo {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 640 / 567;
+    overflow: hidden;
+}
+
+.home-hero__photo img {
+    position: absolute;
+    width: 119.06%;
+    max-width: none;
+    left: -4.69%;
+    top: -13.58%;
+}
+
+.home-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 88px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.home-info li {
+    padding: 22px 24px;
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.home-info li + li {
+    border-left: 1px solid var(--border);
+}
+
+.home-info__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 4px;
+}
+
+.home-info a:hover {
+    color: var(--primary);
+}
+
+/* Serviços */
+.home-services {
+    padding: 96px 0;
+}
+
+.home-services__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: start;
+}
+
+.home-services__intro p {
+    color: var(--text-secondary);
+    max-width: 340px;
+    margin-bottom: 24px;
+}
+
+.home-services__list {
+    columns: 2;
+    column-gap: 40px;
+}
+
+.home-services__list li {
+    break-inside: avoid;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Barbeiro */
+.home-barber {
+    padding: 96px 0;
+    background: var(--secondary);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.home-barber + .footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.home-barber__grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.home-barber__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.home-barber__kicker {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary-light);
+    margin-bottom: 12px;
+}
+
+.home-barber .home-heading {
+    color: var(--white);
+}
+
+.home-barber__text p:not(.home-barber__kicker) {
+    font-size: 18px;
+    max-width: 480px;
+    margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+    .home-hero__grid,
+    .home-services__grid {
+        gap: 32px;
+    }
+
+    .home-barber__grid {
+        grid-template-columns: 280px 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .home-services__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-info {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 64px;
+    }
+
+    .home-info li:nth-child(3) {
+        border-left: none;
+    }
+
+    .home-info li:nth-child(n + 3) {
+        border-top: 1px solid var(--border);
+    }
+
+    .home-barber__grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .home-barber__photo {
+        max-width: 360px;
+    }
+}
+
+@media (max-width: 640px) {
+    .home-hero__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-hero {
+        padding-top: 40px;
+    }
+
+    .home-hero__grid {
+        gap: 32px;
+    }
+
+    .home-hero__lead {
+        margin-bottom: 28px;
+    }
+
+    .home-info li {
+        padding: 16px 14px;
+    }
+
+    .home-services,
+    .home-barber {
+        padding: 64px 0;
+    }
+
+    .home-services__list {
+        columns: 1;
+    }
+
+    .home-barber .btn {
+        width: auto;
+    }
 }
